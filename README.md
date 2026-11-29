@@ -1,35 +1,38 @@
 # Certificados para un Evento
 
-Generador automatizado de certificados desarrollado en Python. Lee la lista de participantes de un evento (`participantes.csv`) y produce **un certificado web personalizado para cada persona** en cuestión de segundos, desplegando un índice interactivo en el navegador listo para imprimir o exportar a PDF (Ctrl + P).
+Automatización hecha en Python para generar diplomas y certificados en segundos. Lee la lista de participantes de un archivo (`participantes.csv`), llena una plantilla HTML con los datos de cada persona y abre en el navegador una página con todos los certificados listos para imprimir o guardar en PDF con **Ctrl + P**.
 
-### 🏆 Evento: Torneo Gamer & Dev ADSO 2026
-El evento configurado corresponde al torneo intergrupos de desarrollo de videojuegos y deportes electrónicos del SENA (**Torneo Gamer & Dev ADSO 2026**). Cuenta con más de 15 participantes categorizados en equipos de desarrollo (*Pixel Warriors*, *Cyber Knights*, *Glitch Hunters*, *Byte Titans*, *Neon Raiders*, etc.), roles de premiación (*Primer lugar*, *Segundo lugar*, *Tercer lugar*, *Participante*) y cuerpo técnico (*Mentores* y *Jurados*).
+---
+
+### 🏆 Nuestro Evento: Torneo Gamer & Dev ADSO 2026
+Para el taller escogimos el **Torneo Gamer & Dev ADSO 2026**, una competencia de desarrollo de videojuegos y torneos gamer entre compañeros del SENA. En la lista pusimos 21 participantes organizados por equipos (*Pixel Warriors*, *Cyber Knights*, *Glitch Hunters*, *Byte Titans*, etc.), con puestos de premiación (*Primer lugar*, *Segundo lugar*, *Tercer lugar*, *Participante*) y también los profes y jurados (*Mentores* y *Jurados*).
 
 ---
 
 ## 👥 Equipo de Desarrollo (ADSO)
 
-| Integrante | Rol / Responsabilidad | GitHub |
+| Integrante | Rol en el taller | Usuario de GitHub |
 |---|---|---|
-| **Miguelangel Reyes** | Integrante 1 (Líder del proyecto) | [@mreyesparra56-star](https://github.com/mreyesparra56-star) |
-| **Samuel Lopombis** | Integrante 2 (Diseño y estilos) | [@samu1643182-ctrl](https://github.com/samu1643182-ctrl) |
-| **Jetbe Suárez** | Integrante 3 (Validación y robustez) | [@jelbersuarez5-atm](https://github.com/jelbersuarez5-atm) |
+| **Miguelangel Reyes** | Integrante 1 (Líder del equipo) | [@mreyesparra56-star](https://github.com/mreyesparra56-star) |
+| **Samuel Lopombis** | Integrante 2 (Diseño de la plantilla) | [@samu1643182-ctrl](https://github.com/samu1643182-ctrl) |
+| **Jetbe Suárez** | Integrante 3 (Validación y fix del bug) | [@jelbersuarez5-atm](https://github.com/jelbersuarez5-atm) |
 | **Miguel Arenas** | Integrante 4 (Automatización y entrega) | [@arenasusmamiguel26-NET](https://github.com/arenasusmamiguel26-NET) |
 
 ---
 
 ## 🚀 Cómo usarlo
 
-Solo necesitas Python 3 instalado en tu equipo. No requiere instalar librerías externas ni configurar entornos virtuales.
+Solo necesitas tener Python instalado en tu computador. No hay que instalar librerías raras ni crear entornos virtuales.
 
-```bash
-python generar_certificados.py
-```
+1. Abre la terminal en la carpeta del proyecto.
+2. Ejecuta el comando:
+   ```bash
+   python generar_certificados.py
+   ```
+   *(Si en tu computador no funciona `python`, usa `py generar_certificados.py`).*
 
-*(Si `python` no funciona directamente en tu terminal, usa `py generar_certificados.py`).*
-
-Los certificados se guardan automáticamente en la carpeta `certificados/`.
-- Para imprimir o guardar un certificado en PDF: abre el certificado en tu navegador y presiona **Ctrl + P**.
+3. Los certificados se guardan en la carpeta `certificados/`.
+4. Para guardar un certificado en PDF o imprimirlo: ábrelo en el navegador y presiona **Ctrl + P**.
 
 ---
 
@@ -37,34 +40,38 @@ Los certificados se guardan automáticamente en la carpeta `certificados/`.
 
 ![Ejemplo de certificado generado](certificado-ejemplo.png)
 
-### 🎨 Diseño y Tipografía de la Plantilla
-- **Tipografías Google Fonts:** Incorporación de *Cinzel* (elegancia institucional para títulos y nombres) y *Montserrat* (legibilidad moderna para cuerpo y detalles).
-- **Estética Gamer & Dev:** Marco exterior en azul oscuro (`#0f172a`), doble filete dorado (`#d4af37`), micro-patrón tecnológico de fondo y distintivo visual del evento.
-- **Soporte para Impresión (Ctrl + P):** Reglas CSS `@media print` para garantizar que el certificado mantenga proporciones exactas de hoja completa sin márgenes indeseados ni elementos cortados.
+---
 
-### 🎖️ Distinción de Colores y Medallas por Rol
-El script asigna automáticamente esquemas cromáticos y medallas según el rol asignado en `participantes.csv`:
-- **🥇 Primer Lugar:** Borde y filete de Oro (`#d4af37`) con insignia dorada.
-- **🥈 Segundo Lugar:** Borde y filete de Plata (`#94a3b8`) con insignia plateada.
-- **🥉 Tercer Lugar:** Borde y filete de Bronce (`#cd7f32`) con insignia cobriza.
-- **🎖️ Mentores:** Esquema Índigo (`#6366f1`) con medalla de mentoría técnica.
-- **⚖️ Jurados:** Esquema Violeta (`#9333ea`) con medalla de jurado calificador.
-- **🎮 Participantes:** Azul tecnológico institucional (`#0284c7`).
+## ✨ Mejoras que le hicimos al proyecto
 
-### 🔒 Sistema de Códigos de Verificación
-Para garantizar la autenticidad de los certificados:
-- Cada certificado incluye un identificador único correlativo bajo el formato oficial `TGD-2026-XXXX` (ej. `TGD-2026-0001`).
-- Durante la generación, el script exporta automáticamente el archivo `verificacion.csv` con las columnas `codigo`, `nombre` y `rol`, sirviendo como libro maestro de registro y validación.
+### 🎨 Diseño gamer y tipografía (Issue 3)
+- **Fuentes de Google Fonts:** Le pusimos las fuentes *Cinzel* (para los títulos y nombres) y *Montserrat* (para el texto normal), para que parezca un diploma de verdad.
+- **Estilo:** Le dimos colores oscuros con detalles en dorado estilo gamer, y dejamos listos los espacios para las firmas del comité del SENA.
+- **Listo para imprimir:** Le pusimos estilos CSS `@media print` para que al presionar **Ctrl + P** no se descuadre la hoja ni salgan márgenes blancos feos.
 
-### 🛡️ Robustez y Sanitización de Nombres de Archivo
-Se solucionó una vulnerabilidad de fallo en la creación de archivos cuando los nombres de participantes contienen caracteres especiales reservados por el sistema operativo (`/`, `\`, `:`, `*`, `?`, `"`, `<`, `>`, `|`):
-- La función `nombre_de_archivo()` utiliza expresiones regulares (`re.sub`) para sanear el nombre del archivo en disco (ej. `Kevin Ospina / K-Dev` se convierte en `Kevin_Ospina___K-Dev.html`).
-- El nombre visual dentro del certificado y en `index.html` se preserva intacto sin alteraciones.
+### 🎖️ Colores y medallas según el puesto (Issue 4)
+El script revisa el rol de cada persona en el CSV y le cambia los colores al certificado automáticamente:
+- **🥇 Primer Lugar:** Borde y detalles en color Oro (`#d4af37`) con medalla dorada.
+- **🥈 Segundo Lugar:** Borde en color Plata (`#94a3b8`) con medalla plateada.
+- **🥉 Tercer Lugar:** Borde en color Bronce (`#cd7f32`) con medalla de bronce.
+- **🎖️ Mentores:** Color morado/índigo (`#6366f1`) con insignia de mentoría técnica.
+- **⚖️ Jurados:** Color violeta (`#9333ea`) con insignia de jurado calificador.
+- **🎮 Participantes:** Color azul gamer (`#0284c7`).
 
-### 📦 Empaquetado ZIP y Panel Estadístico Interactivo
-Para facilitar el respaldo y la entrega de los diplomas generados:
-- El script empaqueta automáticamente todos los certificados HTML y el archivo maestro `verificacion.csv` dentro de un único archivo comprimido `certificados_evento.zip` usando el módulo nativo `zipfile`.
-- Se genera una página `index.html` renovada con diseño tipo *dashboard gamer*, incluyendo tarjetas métricas de conteo por rol (Primer lugar, Segundo lugar, Tercer lugar, Mentores, Jurados y Participantes), botón de descarga directa del archivo ZIP y tabla navegable de participantes con sus códigos de validación.
+### 🔒 Código de verificación único (Issue 5)
+Para que los certificados no se puedan falsificar:
+- Cada diploma trae abajo un código único, por ejemplo `TGD-2026-0001`, `TGD-2026-0002`...
+- Al ejecutarse, el programa crea solo un archivo `verificacion.csv` con la lista de los códigos, nombres y roles para poder comprobarlos fácilmente.
+
+### 🛠️ Arreglo del error con nombres especiales (Issue 6)
+El script original tenía un error real: si el nombre de alguien traía una barra `/` (como la prueba de `Kevin Ospina / K-Dev`), Python creía que era una subcarpeta y sacaba un error de `FileNotFoundError`.
+- Lo arreglamos usando `re.sub` en la función `nombre_de_archivo()` para cambiar caracteres como `/`, `:`, `?` por guiones bajos en el archivo guardado en el disco.
+- En el diploma sigue saliendo el nombre completo de la persona tal cual como se escribió en el CSV.
+
+### 📦 Paquete ZIP y resumen con estadísticas (Issue 7 - Nuestra mejora)
+Como mejora de nuestro equipo:
+- El script empaqueta automáticamente todos los diplomas generados y el archivo `verificacion.csv` en un solo archivo comprimido llamado `certificados_evento.zip`. Así se pueden compartir todos de una sola vez.
+- En `index.html` montamos una página donde se ve el resumen de cuántos certificados salieron y cuántos por cada puesto (oro, plata, bronce, etc.), junto con el botón para descargar el ZIP.
 
 ---
 
@@ -72,56 +79,44 @@ Para facilitar el respaldo y la entrega de los diplomas generados:
 
 | Archivo | Qué es | Quién lo administra |
 |---|---|---|
-| `participantes.csv` | Listado de asistentes, roles, equipos y proyectos | Organizadores del evento |
-| `plantilla.html` | Plantilla visual con etiquetas dinámicas `{{ campo }}` | Diseñador / Frontend |
-| `generar_certificados.py` | Script que automatiza la lectura, formateo y generación de archivos | Programador / Backend |
-| `verificacion.csv` | Registro maestro generado con códigos únicos de validación | Sistema automatizado |
-| `certificados_evento.zip` | Paquete comprimido con todos los diplomas e índices | Sistema automatizado |
+| `participantes.csv` | La lista con los nombres, roles, equipos y proyectos | Quien organiza el evento |
+| `plantilla.html` | El diseño base con las etiquetas `{{ }}` que se reemplazan | El diseñador |
+| `generar_certificados.py` | El script en Python que hace toda la magia | El programador |
+| `verificacion.csv` | Archivo que crea Python con los códigos únicos | El script (automático) |
+| `certificados_evento.zip` | El archivo comprimido con todos los diplomas | El script (automático) |
 
-Así trabajan las automatizaciones reales: **los datos, el diseño y el código van completamente desacoplados**.
+Así trabajan las automatizaciones reales: **los datos, el diseño y el código van separados**. Se puede cambiar la lista de personas o los colores sin tener que tocar el código de Python.
 
 ---
 
-## 🧠 Conceptos clave de Python aplicados
+## 🧠 Cosas de Python que practicamos en este taller
 
-| Concepto | Dónde está en el código | Qué hace |
+| Concepto | Dónde se ve en el código | Para qué sirve |
 |---|---|---|
-| **Manejo de rutas** | `PLANTILLA = Path("plantilla.html")` | `pathlib.Path` para rutas multiplataforma |
-| **Listas** | `MESES = ["enero", "febrero", ...]` | Almacena los nombres de los meses en orden |
-| **Diccionarios** | `persona["nombre"]` | Cada fila del CSV se lee como clave → valor |
-| **Funciones** | `def llenar_plantilla(...)` | Bloques modulares y reutilizables |
-| **Ciclo `for`** | `for persona in participantes:` | Itera sobre cada registro del archivo CSV |
-| **Reemplazo de cadenas** | `texto.replace("{{nombre}}", valor)` | Inyecta datos dinámicos en la plantilla HTML |
-| **Compresión de archivos** | `zipfile.ZipFile(...)` | Empaqueta todos los certificados en un archivo ZIP |
-| **Conteo y estadísticas** | `Counter(p["rol"] for p in ...)` | Métricas de participantes agrupadas por categoría |
-| **Librería estándar** | `csv`, `webbrowser`, `time`, `pathlib`, `re`, `zipfile` | Herramientas nativas de Python sin dependencias |
-
----
-
-## ⚙️ Estructura del Script
-
-1. **Configuración:** Definición de rutas de entrada y salida (`participantes.csv`, `plantilla.html`, `certificados/`, `certificados_evento.zip`).
-2. **`fecha_bonita()`:** Formatea la fecha actual en español natural (ej. *28 de noviembre de 2026*).
-3. **`nombre_de_archivo()`:** Transforma y sanitiza el nombre de cada persona en un nombre de archivo seguro.
-4. **`obtener_estilo_rol()`:** Determina la paleta de colores y la insignia HTML de acuerdo al rol del participante.
-5. **`llenar_plantilla()`:** Inyecta datos, códigos de validación y estilos en la plantilla HTML.
-6. **`generar()`:** Procesa la lista completa, escribe los certificados, genera `verificacion.csv`, empaqueta en ZIP y genera el panel de control interactivo.
+| **Rutas con Path** | `PLANTILLA = Path("plantilla.html")` | Para abrir y guardar archivos sin que falle en Windows o Linux |
+| **Listas** | `MESES = ["enero", "febrero", ...]` | Para guardar los meses del año en orden |
+| **Diccionarios** | `persona["nombre"]` | Cada fila del CSV se lee como clave y valor |
+| **Funciones** | `def llenar_plantilla(...)` | Para no repetir código y organizar el script |
+| **Ciclo `for`** | `for persona in participantes:` | Para repetir la misma tarea con cada persona de la lista |
+| **Reemplazo de texto** | `texto.replace("{{nombre}}", valor)` | Cambia las llaves de la plantilla por el dato real |
+| **Archivos ZIP** | `zipfile.ZipFile(...)` | Módulo de Python para comprimir archivos sin instalar nada |
+| **Contar datos** | `Counter(p["rol"] for p in ...)` | Para sacar la cuenta de cuántos diplomas hay por rol |
+| **Expresiones regulares** | `re.sub(r'[\\/*?:"<>|]', '_', ...)` | Para limpiar caracteres raros en los nombres de archivo |
 
 ---
 
 ## 💡 ¿Qué más automatizaríamos?
 
-Como cierre del proyecto, cada integrante propone una idea aplicable a su vida académica, profesional o proyecto formativo:
+Como cierre del taller, cada uno pensó en una idea para automatizar cosas de la vida real, del estudio o del trabajo:
 
 1. **Miguel Arenas:**
-   > *"Envío masivo y automatizado de certificados por correo electrónico utilizando `smtplib` y plantillas de correo personalizadas, adjuntando directamente el certificado de cada persona a su correo registrado sin intervención manual."*
+   > *"Enviar los diplomas automáticamente por correo a cada persona usando Python (`smtplib`), para no tener que mandarlos uno por uno a mano."*
 
 2. **Miguelangel Reyes:**
-   > *"Generación dinámica de códigos QR únicos incrustados en cada certificado (mediante formato SVG ligero), que al escanearse con cualquier teléfono redirijan a un endpoint web de verificación de validez académica."*
+   > *"Ponerle a cada certificado un código QR que al escanearse con el celular abra una página web y diga si el certificado es auténtico o no."*
 
 3. **Samuel Lopombis:**
-   > *"Conversión automática y en segundo plano de cada certificado HTML a documento PDF vectorial en tamaño A4 apaisado listo para imprenta, garantizando fidelidad gráfica independiente del navegador."*
+   > *"Hacer que el programa convierta los certificados a PDF directamente desde Python, para poder enviarlos directo por WhatsApp o imprimirlos más rápido."*
 
 4. **Jetbe Suárez:**
-   > *"Desarrollo de un portal web interactivo para organizadores con drag-and-drop para subir nuevos archivos CSV de eventos, previsualización en vivo del certificado y descarga selectiva por lotes o equipos."*
-
+   > *"Crear una página web sencilla donde los profes puedan arrastrar el archivo de Excel con los estudiantes y descargar los certificados listos en un clic."*
