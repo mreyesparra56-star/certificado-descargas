@@ -42,6 +42,15 @@ Los certificados se guardan automáticamente en la carpeta `certificados/`.
 - **Estética Gamer & Dev:** Marco exterior en azul oscuro (`#0f172a`), doble filete dorado (`#d4af37`), micro-patrón tecnológico de fondo y distintivo visual del evento.
 - **Soporte para Impresión (Ctrl + P):** Reglas CSS `@media print` para garantizar que el certificado mantenga proporciones exactas de hoja completa sin márgenes indeseados ni elementos cortados.
 
+### 🎖️ Distinción de Colores y Medallas por Rol
+El script asigna automáticamente esquemas cromáticos y medallas según el rol asignado en `participantes.csv`:
+- **🥇 Primer Lugar:** Borde y filete de Oro (`#d4af37`) con insignia dorada.
+- **🥈 Segundo Lugar:** Borde y filete de Plata (`#94a3b8`) con insignia plateada.
+- **🥉 Tercer Lugar:** Borde y filete de Bronce (`#cd7f32`) con insignia cobriza.
+- **🎖️ Mentores:** Esquema Índigo (`#6366f1`) con medalla de mentoría técnica.
+- **⚖️ Jurados:** Esquema Violeta (`#9333ea`) con medalla de jurado calificador.
+- **🎮 Participantes:** Azul tecnológico institucional (`#0284c7`).
+
 ---
 
 ## 📁 Archivos del Proyecto

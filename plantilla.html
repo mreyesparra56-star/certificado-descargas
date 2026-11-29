@@ -2,7 +2,7 @@
 <!--
   PLANTILLA DEL CERTIFICADO - TORNEO GAMER & DEV ADSO 2026
   El script reemplaza las etiquetas dinámicas por los datos de cada persona:
-  {{nombre}}, {{rol}}, {{equipo}}, {{proyecto}}, {{fecha}}.
+  {{nombre}}, {{rol}}, {{equipo}}, {{proyecto}}, {{fecha}}, {{color}}, {{badge}}.
 -->
 <html lang="es">
 <head>
@@ -30,9 +30,9 @@
     margin: 0 auto;
     background: #ffffff;
     border: 12px solid #0f172a;
-    outline: 3px solid #d4af37;
+    outline: 4px solid {{color}};
     outline-offset: -8px;
-    padding: 50px 70px;
+    padding: 45px 70px;
     text-align: center;
     position: relative;
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
@@ -51,45 +51,64 @@
     letter-spacing: 4px;
     text-transform: uppercase;
     border-radius: 20px;
-    border: 1px solid #d4af37;
+    border: 1px solid {{color}};
   }
   h1 {
     font-family: 'Cinzel', serif;
-    font-size: 46px;
+    font-size: 44px;
     font-weight: 900;
     color: #0f172a;
-    margin: 18px 0 6px;
+    margin: 14px 0 4px;
     letter-spacing: 3px;
     text-transform: uppercase;
   }
   .subtitulo {
-    font-size: 15px;
+    font-size: 14px;
     letter-spacing: 5px;
     color: #64748b;
     text-transform: uppercase;
-    margin-bottom: 24px;
+    margin-bottom: 12px;
   }
+  .badge-container {
+    margin: 8px 0 16px;
+  }
+  .badge-rol {
+    display: inline-block;
+    padding: 6px 22px;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .badge-oro { background: #fef3c7; color: #92400e; border: 2px solid #d4af37; }
+  .badge-plata { background: #f1f5f9; color: #334155; border: 2px solid #94a3b8; }
+  .badge-bronce { background: #ffedd5; color: #9a3412; border: 2px solid #cd7f32; }
+  .badge-mentor { background: #e0e7ff; color: #3730a3; border: 2px solid #6366f1; }
+  .badge-jurado { background: #f3e8ff; color: #6b21a8; border: 2px solid #9333ea; }
+  .badge-participante { background: #e0f2fe; color: #0369a1; border: 2px solid #0284c7; }
+
   .otorga {
-    font-size: 16px;
+    font-size: 15px;
     color: #475569;
     text-transform: uppercase;
     letter-spacing: 2px;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
   }
   .nombre {
     font-family: 'Cinzel', serif;
-    font-size: 42px;
+    font-size: 40px;
     font-weight: 700;
     color: #0f172a;
-    margin: 10px 0 18px;
-    border-bottom: 2px solid #d4af37;
+    margin: 6px 0 16px;
+    border-bottom: 2px solid {{color}};
     display: inline-block;
     padding: 0 35px 8px;
   }
   .detalle {
-    font-size: 19px;
+    font-size: 18px;
     color: #334155;
-    line-height: 1.7;
+    line-height: 1.6;
     max-width: 800px;
     margin: 0 auto;
   }
@@ -101,7 +120,7 @@
   }
   .firmas-container {
     position: absolute;
-    bottom: 45px;
+    bottom: 40px;
     left: 70px;
     right: 70px;
     display: flex;
@@ -147,6 +166,7 @@
     <div class="evento-tag">🎮 Torneo Gamer & Dev ADSO 2026 🚀</div>
     <h1>Certificado</h1>
     <div class="subtitulo">De Reconocimiento y Excelencia</div>
+    <div class="badge-container">{{badge}}</div>
     <div class="otorga">Se otorga con distinción a</div>
     <div class="nombre">{{nombre}}</div>
     <div class="detalle">
