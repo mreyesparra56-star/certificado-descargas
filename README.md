@@ -2,6 +2,9 @@
 
 Generador automatizado de certificados desarrollado en Python. Lee la lista de participantes de un evento (`participantes.csv`) y produce **un certificado web personalizado para cada persona** en cuestión de segundos, desplegando un índice interactivo en el navegador listo para imprimir o exportar a PDF (Ctrl + P).
 
+### 🏆 Evento: Torneo Gamer & Dev ADSO 2026
+El evento configurado corresponde al torneo intergrupos de desarrollo de videojuegos y deportes electrónicos del SENA (**Torneo Gamer & Dev ADSO 2026**). Cuenta con más de 15 participantes categorizados en equipos de desarrollo (*Pixel Warriors*, *Cyber Knights*, *Glitch Hunters*, *Byte Titans*, *Neon Raiders*, etc.), roles de premiación (*Primer lugar*, *Segundo lugar*, *Tercer lugar*, *Participante*) y cuerpo técnico (*Mentores* y *Jurados*).
+
 ---
 
 ## 👥 Equipo de Desarrollo (ADSO)
