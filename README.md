@@ -56,6 +56,11 @@ Para garantizar la autenticidad de los certificados:
 - Cada certificado incluye un identificador único correlativo bajo el formato oficial `TGD-2026-XXXX` (ej. `TGD-2026-0001`).
 - Durante la generación, el script exporta automáticamente el archivo `verificacion.csv` con las columnas `codigo`, `nombre` y `rol`, sirviendo como libro maestro de registro y validación.
 
+### 🛡️ Robustez y Sanitización de Nombres de Archivo
+Se solucionó una vulnerabilidad de fallo en la creación de archivos cuando los nombres de participantes contienen caracteres especiales reservados por el sistema operativo (`/`, `\`, `:`, `*`, `?`, `"`, `<`, `>`, `|`):
+- La función `nombre_de_archivo()` utiliza expresiones regulares (`re.sub`) para sanear el nombre del archivo en disco (ej. `Kevin Ospina / K-Dev` se convierte en `Kevin_Ospina___K-Dev.html`).
+- El nombre visual dentro del certificado y en `index.html` se preserva intacto sin alteraciones.
+
 ---
 
 ## 📁 Archivos del Proyecto
