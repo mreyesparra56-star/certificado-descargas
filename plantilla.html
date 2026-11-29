@@ -1,40 +1,173 @@
 <!DOCTYPE html>
 <!--
-  PLANTILLA DEL CERTIFICADO
-  El script reemplaza las palabras entre llaves dobles por los datos
-  de cada persona: {{nombre}}, {{rol}}, {{equipo}}, {{proyecto}}, {{fecha}}.
-  ¡Cambia los colores, la letra y el texto para hacerla de tu evento!
+  PLANTILLA DEL CERTIFICADO - TORNEO GAMER & DEV ADSO 2026
+  El script reemplaza las etiquetas dinámicas por los datos de cada persona:
+  {{nombre}}, {{rol}}, {{equipo}}, {{proyecto}}, {{fecha}}.
 -->
 <html lang="es">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Certificado · {{nombre}}</title>
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Montserrat:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
-  body { margin: 0; background: #eceff1; font-family: Georgia, serif; }
-  .hoja { width: 1000px; height: 700px; margin: 30px auto; background: #ffffff;
-          border: 14px solid #1e1b45; box-sizing: border-box; padding: 60px 80px;
-          text-align: center; position: relative; }
-  .evento { font-family: Arial, sans-serif; letter-spacing: 6px; color: #6b65b5;
-            font-size: 18px; text-transform: uppercase; }
-  h1 { font-size: 64px; color: #1e1b45; margin: 20px 0 10px; }
-  .otorga { font-size: 20px; color: #555; }
-  .nombre { font-size: 50px; color: #c0392b; margin: 26px 0; font-style: italic; }
-  .detalle { font-size: 22px; color: #333; line-height: 1.6; }
-  .firma { position: absolute; bottom: 60px; left: 0; right: 0; font-family: Arial, sans-serif;
-           color: #555; font-size: 16px; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 20px 0;
+    background: #0f172a;
+    font-family: 'Montserrat', sans-serif;
+    color: #1e293b;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .hoja {
+    width: 1000px;
+    height: 700px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 12px solid #0f172a;
+    outline: 3px solid #d4af37;
+    outline-offset: -8px;
+    padding: 50px 70px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    background-image: 
+      radial-gradient(#f1f5f9 1px, transparent 1px),
+      radial-gradient(#f8fafc 1px, #ffffff 1px);
+    background-size: 20px 20px;
+  }
+  .evento-tag {
+    display: inline-block;
+    padding: 6px 18px;
+    background: #0f172a;
+    color: #f8fafc;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    border-radius: 20px;
+    border: 1px solid #d4af37;
+  }
+  h1 {
+    font-family: 'Cinzel', serif;
+    font-size: 46px;
+    font-weight: 900;
+    color: #0f172a;
+    margin: 18px 0 6px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+  .subtitulo {
+    font-size: 15px;
+    letter-spacing: 5px;
+    color: #64748b;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .otorga {
+    font-size: 16px;
+    color: #475569;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
+  .nombre {
+    font-family: 'Cinzel', serif;
+    font-size: 42px;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 10px 0 18px;
+    border-bottom: 2px solid #d4af37;
+    display: inline-block;
+    padding: 0 35px 8px;
+  }
+  .detalle {
+    font-size: 19px;
+    color: #334155;
+    line-height: 1.7;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  .detalle b {
+    color: #0f172a;
+  }
+  .detalle i {
+    color: #0369a1;
+  }
+  .firmas-container {
+    position: absolute;
+    bottom: 45px;
+    left: 70px;
+    right: 70px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  .bloque-firma {
+    width: 250px;
+    border-top: 2px solid #94a3b8;
+    padding-top: 8px;
+    font-size: 13px;
+    color: #475569;
+  }
+  .bloque-firma .cargo {
+    font-weight: 700;
+    color: #0f172a;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 1px;
+  }
+  .sello-central {
+    font-size: 12px;
+    color: #64748b;
+    letter-spacing: 1px;
+  }
+
+  /* Impresión perfecta (Ctrl + P) */
+  @media print {
+    body {
+      background: none;
+      padding: 0;
+    }
+    .hoja {
+      box-shadow: none;
+      margin: 0 auto;
+      page-break-inside: avoid;
+    }
+  }
 </style>
 </head>
 <body>
   <div class="hoja">
-    <div class="evento">Torneo Gamer & Dev ADSO 2026</div>
+    <div class="evento-tag">🎮 Torneo Gamer & Dev ADSO 2026 🚀</div>
     <h1>Certificado</h1>
-    <div class="otorga">Se otorga a</div>
+    <div class="subtitulo">De Reconocimiento y Excelencia</div>
+    <div class="otorga">Se otorga con distinción a</div>
     <div class="nombre">{{nombre}}</div>
     <div class="detalle">
-      por su destacada participación como <b>{{rol}}</b> en el equipo <b>{{equipo}}</b><br>
-      con el proyecto <i>«{{proyecto}}»</i>.
+      por su destacada participación en calidad de <b>{{rol}}</b> representando al equipo <b>{{equipo}}</b>
+      con el proyecto <i>«{{proyecto}}»</i>, demostrando talento, innovación y trabajo en equipo.
     </div>
-    <div class="firma">Medellín, {{fecha}} · Comité Organizador SENA</div>
+    
+    <div class="firmas-container">
+      <div class="bloque-firma">
+        <div class="cargo">Comité Organizador</div>
+        Centro de Servicios SENA
+      </div>
+      <div class="sello-central">
+        Medellín, {{fecha}}<br>
+        <strong>Certificación Oficial ADSO</strong>
+      </div>
+      <div class="bloque-firma">
+        <div class="cargo">Coordinación Académica</div>
+        Tecnología en ADSO
+      </div>
+    </div>
   </div>
 </body>
 </html>

@@ -37,6 +37,11 @@ Los certificados se guardan automáticamente en la carpeta `certificados/`.
 
 ![Ejemplo de certificado generado](certificado-ejemplo.png)
 
+### 🎨 Diseño y Tipografía de la Plantilla
+- **Tipografías Google Fonts:** Incorporación de *Cinzel* (elegancia institucional para títulos y nombres) y *Montserrat* (legibilidad moderna para cuerpo y detalles).
+- **Estética Gamer & Dev:** Marco exterior en azul oscuro (`#0f172a`), doble filete dorado (`#d4af37`), micro-patrón tecnológico de fondo y distintivo visual del evento.
+- **Soporte para Impresión (Ctrl + P):** Reglas CSS `@media print` para garantizar que el certificado mantenga proporciones exactas de hoja completa sin márgenes indeseados ni elementos cortados.
+
 ---
 
 ## 📁 Archivos del Proyecto
