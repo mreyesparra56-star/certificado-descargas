@@ -145,6 +145,23 @@
     font-size: 12px;
     color: #64748b;
     letter-spacing: 1px;
+    line-height: 1.5;
+  }
+  .codigo-verif {
+    display: inline-block;
+    margin-top: 5px;
+    font-size: 11px;
+    color: #475569;
+    letter-spacing: 1.5px;
+  }
+  .codigo-verif code {
+    font-family: monospace;
+    font-weight: 700;
+    color: #0f172a;
+    background: #f1f5f9;
+    padding: 2px 6px;
+    border-radius: 4px;
+    border: 1px solid #cbd5e1;
   }
 
   /* Impresión perfecta (Ctrl + P) */
@@ -181,7 +198,8 @@
       </div>
       <div class="sello-central">
         Medellín, {{fecha}}<br>
-        <strong>Certificación Oficial ADSO</strong>
+        <strong>Certificación Oficial ADSO</strong><br>
+        <span class="codigo-verif">Validación: <code>{{codigo}}</code></span>
       </div>
       <div class="bloque-firma">
         <div class="cargo">Coordinación Académica</div>
