@@ -61,6 +61,11 @@ Se solucionó una vulnerabilidad de fallo en la creación de archivos cuando los
 - La función `nombre_de_archivo()` utiliza expresiones regulares (`re.sub`) para sanear el nombre del archivo en disco (ej. `Kevin Ospina / K-Dev` se convierte en `Kevin_Ospina___K-Dev.html`).
 - El nombre visual dentro del certificado y en `index.html` se preserva intacto sin alteraciones.
 
+### 📦 Empaquetado ZIP y Panel Estadístico Interactivo
+Para facilitar el respaldo y la entrega de los diplomas generados:
+- El script empaqueta automáticamente todos los certificados HTML y el archivo maestro `verificacion.csv` dentro de un único archivo comprimido `certificados_evento.zip` usando el módulo nativo `zipfile`.
+- Se genera una página `index.html` renovada con diseño tipo *dashboard gamer*, incluyendo tarjetas métricas de conteo por rol (Primer lugar, Segundo lugar, Tercer lugar, Mentores, Jurados y Participantes), botón de descarga directa del archivo ZIP y tabla navegable de participantes con sus códigos de validación.
+
 ---
 
 ## 📁 Archivos del Proyecto
@@ -71,6 +76,7 @@ Se solucionó una vulnerabilidad de fallo en la creación de archivos cuando los
 | `plantilla.html` | Plantilla visual con etiquetas dinámicas `{{ campo }}` | Diseñador / Frontend |
 | `generar_certificados.py` | Script que automatiza la lectura, formateo y generación de archivos | Programador / Backend |
 | `verificacion.csv` | Registro maestro generado con códigos únicos de validación | Sistema automatizado |
+| `certificados_evento.zip` | Paquete comprimido con todos los diplomas e índices | Sistema automatizado |
 
 Así trabajan las automatizaciones reales: **los datos, el diseño y el código van completamente desacoplados**.
 
@@ -86,14 +92,36 @@ Así trabajan las automatizaciones reales: **los datos, el diseño y el código 
 | **Funciones** | `def llenar_plantilla(...)` | Bloques modulares y reutilizables |
 | **Ciclo `for`** | `for persona in participantes:` | Itera sobre cada registro del archivo CSV |
 | **Reemplazo de cadenas** | `texto.replace("{{nombre}}", valor)` | Inyecta datos dinámicos en la plantilla HTML |
-| **Librería estándar** | `csv`, `webbrowser`, `time`, `pathlib` | Herramientas nativas de Python sin dependencias |
+| **Compresión de archivos** | `zipfile.ZipFile(...)` | Empaqueta todos los certificados en un archivo ZIP |
+| **Conteo y estadísticas** | `Counter(p["rol"] for p in ...)` | Métricas de participantes agrupadas por categoría |
+| **Librería estándar** | `csv`, `webbrowser`, `time`, `pathlib`, `re`, `zipfile` | Herramientas nativas de Python sin dependencias |
 
 ---
 
 ## ⚙️ Estructura del Script
 
-1. **Configuración:** Definición de rutas de entrada y salida (`participantes.csv`, `plantilla.html`, `certificados/`).
+1. **Configuración:** Definición de rutas de entrada y salida (`participantes.csv`, `plantilla.html`, `certificados/`, `certificados_evento.zip`).
 2. **`fecha_bonita()`:** Formatea la fecha actual en español natural (ej. *28 de noviembre de 2026*).
-3. **`nombre_de_archivo()`:** Transforma el nombre de cada persona en un nombre de archivo válido.
-4. **`llenar_plantilla()`:** Reemplaza los marcadores dinámicos por los datos reales de la persona.
-5. **`generar()`:** Lee el archivo CSV, genera cada archivo HTML, crea el índice centralizado y reporta los tiempos de ejecución.
+3. **`nombre_de_archivo()`:** Transforma y sanitiza el nombre de cada persona en un nombre de archivo seguro.
+4. **`obtener_estilo_rol()`:** Determina la paleta de colores y la insignia HTML de acuerdo al rol del participante.
+5. **`llenar_plantilla()`:** Inyecta datos, códigos de validación y estilos en la plantilla HTML.
+6. **`generar()`:** Procesa la lista completa, escribe los certificados, genera `verificacion.csv`, empaqueta en ZIP y genera el panel de control interactivo.
+
+---
+
+## 💡 ¿Qué más automatizaríamos?
+
+Como cierre del proyecto, cada integrante propone una idea aplicable a su vida académica, profesional o proyecto formativo:
+
+1. **Miguel Arenas:**
+   > *"Envío masivo y automatizado de certificados por correo electrónico utilizando `smtplib` y plantillas de correo personalizadas, adjuntando directamente el certificado de cada persona a su correo registrado sin intervención manual."*
+
+2. **Miguelangel Reyes:**
+   > *"Generación dinámica de códigos QR únicos incrustados en cada certificado (mediante formato SVG ligero), que al escanearse con cualquier teléfono redirijan a un endpoint web de verificación de validez académica."*
+
+3. **Samuel Lopombis:**
+   > *"Conversión automática y en segundo plano de cada certificado HTML a documento PDF vectorial en tamaño A4 apaisado listo para imprenta, garantizando fidelidad gráfica independiente del navegador."*
+
+4. **Jetbe Suárez:**
+   > *"Desarrollo de un portal web interactivo para organizadores con drag-and-drop para subir nuevos archivos CSV de eventos, previsualización en vivo del certificado y descarga selectiva por lotes o equipos."*
+
