@@ -19,6 +19,7 @@ import csv                  # Para leer el archivo de participantes
 import webbrowser           # Para abrir el resultado en el navegador
 import time                 # Para medir cuánto se demora
 from datetime import date   # Para poner la fecha de hoy en el certificado
+import re                   # Para sanitizar caracteres no permitidos en archivos
 
 # ------------------------------------------------------------------
 # CONFIGURACIÓN: de dónde leer y dónde guardar
@@ -39,8 +40,10 @@ def fecha_bonita():
 
 
 def nombre_de_archivo(nombre):
-    """Convierte 'Laura Gómez' en 'Laura_Gómez.html' para guardar el certificado."""
-    return nombre.replace(" ", "_") + ".html"
+    """Convierte un nombre en un archivo válido reemplazando caracteres inválidos (/, :, ?, etc.)."""
+    nombre_limpio = re.sub(r'[\\/*?:"<>|]', '_', nombre.strip())
+    nombre_limpio = re.sub(r'\s+', '_', nombre_limpio)
+    return f"{nombre_limpio}.html"
 
 
 def obtener_estilo_rol(rol):
