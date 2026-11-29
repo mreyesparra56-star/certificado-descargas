@@ -51,6 +51,11 @@ El script asigna automáticamente esquemas cromáticos y medallas según el rol 
 - **⚖️ Jurados:** Esquema Violeta (`#9333ea`) con medalla de jurado calificador.
 - **🎮 Participantes:** Azul tecnológico institucional (`#0284c7`).
 
+### 🔒 Sistema de Códigos de Verificación
+Para garantizar la autenticidad de los certificados:
+- Cada certificado incluye un identificador único correlativo bajo el formato oficial `TGD-2026-XXXX` (ej. `TGD-2026-0001`).
+- Durante la generación, el script exporta automáticamente el archivo `verificacion.csv` con las columnas `codigo`, `nombre` y `rol`, sirviendo como libro maestro de registro y validación.
+
 ---
 
 ## 📁 Archivos del Proyecto
@@ -60,6 +65,7 @@ El script asigna automáticamente esquemas cromáticos y medallas según el rol 
 | `participantes.csv` | Listado de asistentes, roles, equipos y proyectos | Organizadores del evento |
 | `plantilla.html` | Plantilla visual con etiquetas dinámicas `{{ campo }}` | Diseñador / Frontend |
 | `generar_certificados.py` | Script que automatiza la lectura, formateo y generación de archivos | Programador / Backend |
+| `verificacion.csv` | Registro maestro generado con códigos únicos de validación | Sistema automatizado |
 
 Así trabajan las automatizaciones reales: **los datos, el diseño y el código van completamente desacoplados**.
 

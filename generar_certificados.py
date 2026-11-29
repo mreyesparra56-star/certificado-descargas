@@ -26,6 +26,7 @@ from datetime import date   # Para poner la fecha de hoy en el certificado
 ARCHIVO_PARTICIPANTES = Path("participantes.csv")
 PLANTILLA = Path("plantilla.html")
 CARPETA_SALIDA = Path("certificados")
+ARCHIVO_VERIFICACION = Path("verificacion.csv")
 
 MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio",
          "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
@@ -59,19 +60,20 @@ def obtener_estilo_rol(rol):
         return "#0284c7", '<div class="badge-rol badge-participante">🎮 Participante</div>'
 
 
-def llenar_plantilla(plantilla, persona):
-    """Reemplaza cada {{campo}} de la plantilla por el dato de la persona."""
+def llenar_plantilla(plantilla, persona, codigo):
+    """Reemplaza cada {{campo}} de la plantilla por el dato de la persona y su código."""
     texto = plantilla
     color, badge = obtener_estilo_rol(persona.get("rol", ""))
     texto = texto.replace("{{color}}", color)
     texto = texto.replace("{{badge}}", badge)
+    texto = texto.replace("{{codigo}}", codigo)
     for campo, valor in persona.items():
         texto = texto.replace("{{" + campo + "}}", valor)
     return texto.replace("{{fecha}}", fecha_bonita())
 
 
 def generar():
-    """Genera un certificado por cada persona del CSV y una página índice."""
+    """Genera un certificado por cada persona del CSV, archivo de verificación y una página índice."""
     inicio = time.time()
     plantilla = PLANTILLA.read_text(encoding="utf-8")
     CARPETA_SALIDA.mkdir(exist_ok=True)
@@ -80,15 +82,25 @@ def generar():
     with open(ARCHIVO_PARTICIPANTES, encoding="utf-8") as f:
         participantes = list(csv.DictReader(f))   # Cada fila es un diccionario
 
-    # 2. Crear un certificado por persona
+    # 2. Crear un certificado por persona y recolectar datos de verificación
     enlaces = []
-    for persona in participantes:
+    registros_verificacion = []
+    for i, persona in enumerate(participantes):
+        codigo = f"TGD-2026-{i+1:04d}"
+        registros_verificacion.append([codigo, persona["nombre"], persona["rol"]])
         archivo = CARPETA_SALIDA / nombre_de_archivo(persona["nombre"])
-        archivo.write_text(llenar_plantilla(plantilla, persona), encoding="utf-8")
-        enlaces.append(f'<li><a href="{archivo.name}">{persona["nombre"]}</a> · {persona["rol"]}</li>')
-        print(f"  Certificado de {persona['nombre']}")
+        archivo.write_text(llenar_plantilla(plantilla, persona, codigo), encoding="utf-8")
+        enlaces.append(f'<li><a href="{archivo.name}">{persona["nombre"]}</a> · <b>{persona["rol"]}</b> · <code>{codigo}</code></li>')
+        print(f"  Certificado de {persona['nombre']} [{codigo}]")
 
-    # 3. Crear una página índice con el enlace a cada certificado con el enlace a cada certificado
+    # 3. Guardar archivo verificacion.csv
+    with open(ARCHIVO_VERIFICACION, "w", encoding="utf-8", newline="") as f:
+        writer = csv.writer(f)
+        writer.writerow(["codigo", "nombre", "rol"])
+        writer.writerows(registros_verificacion)
+    print(f"\nArchivo de verificación guardado en: '{ARCHIVO_VERIFICACION}' con {len(registros_verificacion)} registros.")
+
+    # 4. Crear una página índice con el enlace a cada certificado
     indice = CARPETA_SALIDA / "index.html"
     indice.write_text(
         "<!DOCTYPE html><html lang='es'><head><meta charset='UTF-8'><title>Certificados</title></head>"
@@ -98,7 +110,7 @@ def generar():
     )
 
     segundos = time.time() - inicio
-    print(f"\n¡Listo! Generé {len(participantes)} certificados en {segundos:.3f} segundos.")
+    print(f"¡Listo! Generé {len(participantes)} certificados en {segundos:.3f} segundos.")
     print(f"Están en la carpeta '{CARPETA_SALIDA}'. Se abrirá el índice en el navegador.")
     webbrowser.open(indice.resolve().as_uri())    # Abre el índice en el navegador
 
