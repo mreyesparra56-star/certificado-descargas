@@ -42,9 +42,29 @@ def nombre_de_archivo(nombre):
     return nombre.replace(" ", "_") + ".html"
 
 
+def obtener_estilo_rol(rol):
+    """Devuelve el color distintivo y el badge HTML según el rol de la persona."""
+    rol_clean = rol.strip().lower()
+    if "primer" in rol_clean:
+        return "#d4af37", '<div class="badge-rol badge-oro">🥇 Primer Lugar · Oro</div>'
+    elif "segundo" in rol_clean:
+        return "#94a3b8", '<div class="badge-rol badge-plata">🥈 Segundo Lugar · Plata</div>'
+    elif "tercer" in rol_clean:
+        return "#cd7f32", '<div class="badge-rol badge-bronce">🥉 Tercer Lugar · Bronce</div>'
+    elif "mentor" in rol_clean:
+        return "#6366f1", '<div class="badge-rol badge-mentor">🎖️ Mentoría Técnica</div>'
+    elif "jurado" in rol_clean:
+        return "#9333ea", '<div class="badge-rol badge-jurado">⚖️ Jurado Calificador</div>'
+    else:
+        return "#0284c7", '<div class="badge-rol badge-participante">🎮 Participante</div>'
+
+
 def llenar_plantilla(plantilla, persona):
     """Reemplaza cada {{campo}} de la plantilla por el dato de la persona."""
     texto = plantilla
+    color, badge = obtener_estilo_rol(persona.get("rol", ""))
+    texto = texto.replace("{{color}}", color)
+    texto = texto.replace("{{badge}}", badge)
     for campo, valor in persona.items():
         texto = texto.replace("{{" + campo + "}}", valor)
     return texto.replace("{{fecha}}", fecha_bonita())
